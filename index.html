@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>AeroCarbon - Track, Reduce, & Save Carbon Footprint</title>
+  <meta name="description" content="AeroCarbon is an interactive dashboard that helps you understand your carbon footprint, log daily low-carbon actions, earn badges, and get AI recommendations.">
+  <link rel="stylesheet" href="index.css?v=2">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+</head>
+<body>
+  
+  <div class="app-container">
+    <!-- Header -->
+    <header>
+      <a href="#" class="logo" id="logo-link">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </div>
+        <div class="logo-text">Aero<span>Carbon</span></div>
+      </a>
+      
+      <!-- Top Level XP and Level Tracker -->
+      <div class="xp-progress-container">
+        <div class="xp-header-text">
+          <span class="xp-level" id="header-xp-level">Lvl 1</span>
+          <span id="header-xp-value">0 / 100 XP</span>
+        </div>
+        <div class="xp-bar-outer">
+          <div class="xp-bar-inner" id="header-xp-bar-inner"></div>
+        </div>
+      </div>
+      
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs" aria-label="Main Navigation">
+        <button class="tab-btn active" id="tab-btn-dashboard" data-tab="tab-dashboard" aria-controls="tab-dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          Overview
+        </button>
+        <button class="tab-btn" id="tab-btn-calculator" data-tab="tab-calculator" aria-controls="tab-calculator">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+            <line x1="9" y1="9" x2="15" y2="9"></line>
+            <line x1="9" y1="13" x2="15" y2="13"></line>
+            <line x1="9" y1="17" x2="15" y2="17"></line>
+          </svg>
+          Calculator
+        </button>
+        <button class="tab-btn" id="tab-btn-habits" data-tab="tab-habits" aria-controls="tab-habits">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+          Daily Log
+        </button>
+        <button class="tab-btn" id="tab-btn-achievements" data-tab="tab-achievements" aria-controls="tab-achievements">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+            <path d="M4 22h16"></path>
+            <path d="M10 14.66V17c0 .55-.45 1-1 1H4v2h16v-2h-5c-.55 0-1-.45-1-1v-2.34"></path>
+            <path d="M12 2a6 6 0 0 1 6 6c0 3.6-2 6-6 6s-6-2.4-6-6a6 6 0 0 1 6-6z"></path>
+          </svg>
+          Badges
+        </button>
+        <button class="tab-btn" id="tab-btn-quiz" data-tab="tab-quiz" aria-controls="tab-quiz">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          Eco Quiz
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+      
+      <!-- 1. DASHBOARD TAB -->
+      <section class="tab-content active" id="tab-dashboard" role="tabpanel" aria-labelledby="tab-btn-dashboard">
+        <div class="dashboard-grid">
+          
+          <!-- Banner -->
+          <div class="card overview-banner" id="dash-banner">
+            <div class="banner-content">
+              <h1>Understand, Track &<br><span>Reduce</span> Carbon Footprint</h1>
+              <p>Take actionable steps to neutralize your ecological impact and earn badges.</p>
+            </div>
+            <button class="banner-cta" id="dash-start-calc-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polyline></svg>
+              Start Calculation
+            </button>
+          </div>
+          
+          <!-- Empty State (Shown before calculator runs) -->
+          <div class="card" id="dash-empty-state" style="grid-column: 1 / -1;">
+            <div class="empty-state">
+              <div class="empty-icon">🌿</div>
+              <h3>No Footprint Data Yet</h3>
+              <p class="empty-text">AeroCarbon needs some initial details about your energy, travel, and shopping habits to render your customized ecological analysis dashboard.</p>
+              <button class="btn btn-primary" id="empty-calc-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polyline></svg>
+                Run Carbon Calculator
+              </button>
+            </div>
+          </div>
+          
+          <!-- Dashboard Details (Hidden until calculator runs) -->
+          <div class="dashboard-grid" id="dash-analysis-container" style="grid-column: 1 / -1; display: none; gap: 1.5rem; width: 100%;">
+            
+            <!-- Carbon Meter (LHS) -->
+            <div class="card" style="display: flex; flex-direction: column; justify-content: center;">
+              <h2 style="font-family: var(--font-heading); margin-bottom: 1rem; font-size: 1.35rem;">Annual Footprint</h2>
+              <div class="stat-container">
+                <div class="stat-circle-outer" id="dash-meter-outer">
+                  <div class="stat-circle-inner">
+                    <span class="stat-value" id="dash-total-footprint">--</span>
+                    <span class="stat-unit">tonnes CO2e</span>
+                    <span class="stat-label">per year</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="comparison-grid">
+                <div class="comparison-card">
+                  <div class="comparison-title">vs US Average</div>
+                  <div class="comparison-value">15.5 t</div>
+                  <div id="dash-us-comparison">--</div>
+                </div>
+                <div class="comparison-card">
+                  <div class="comparison-title">vs Paris Target</div>
+                  <div class="comparison-value">2.0 t</div>
+                  <div id="dash-target-comparison">--</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chart & breakdown (RHS) -->
+            <div class="card">
+              <h2 style="font-family: var(--font-heading); margin-bottom: 1rem; font-size: 1.35rem;">Category Breakdown</h2>
+              <div style="position: relative; height: 180px; margin-bottom: 1.5rem;">
+                <canvas id="carbon-chart"></canvas>
+              </div>
+              <div class="category-list" id="dash-category-list">
+                <!-- Javascript will inject categories here -->
+              </div>
+            </div>
+
+            <!-- Comparison Message Banner -->
+            <div class="card highlight" id="dash-comparison-card" style="grid-column: 1 / -1;">
+              <h3 style="font-family: var(--font-heading); margin-bottom: 0.5rem; font-size: 1.15rem;">Climate Context</h3>
+              <p id="dash-comparison-text" style="color: var(--text-secondary);"></p>
+            </div>
+
+            <!-- Dynamic Habit Progress Summary -->
+            <div class="card" style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+              <div>
+                <h3 style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 1px; margin-bottom: 0.5rem;">Logging Streak</h3>
+                <div style="font-family: var(--font-heading); font-size: 1.75rem; font-weight: 800; color: var(--accent); display: flex; align-items: center; gap: 0.5rem;">
+                  🔥 <span id="dash-streak-count">0 days</span>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">Complete daily habits to keep your flame lit.</p>
+              </div>
+              <div>
+                <h3 style="font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 1px; margin-bottom: 0.5rem;">Cumulative Carbon Saved</h3>
+                <div style="font-family: var(--font-heading); font-size: 1.75rem; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 0.5rem;">
+                  🌳 <span id="dash-carbon-saved">0.0 kg</span>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">Carbon prevented from entering the atmosphere.</p>
+              </div>
+            </div>
+
+            <!-- Personalized Insights Panel -->
+            <div class="card" style="grid-column: 1 / -1;">
+              <h2 style="font-family: var(--font-heading); margin-bottom: 1.5rem; font-size: 1.35rem;">Smart Recommendations</h2>
+              <div class="insights-list" id="dash-insights-list">
+                <!-- Javascript will inject insights cards -->
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CALCULATOR TAB -->
+      <section class="tab-content" id="tab-calculator" role="tabpanel" aria-labelledby="tab-btn-calculator">
+        <div class="calculator-wrapper">
+
+          <!-- Progress bar outside the card -->
+          <div class="calc-progress-header">
+            <span class="calc-step-label" id="calc-step-index">Question 1 of 4</span>
+            <span class="calc-pct-label" id="calc-pct-label">25% Complete</span>
+          </div>
+          <div class="calc-progress-bar-container">
+            <div class="calc-progress-bar" id="calc-progress-bar"></div>
+          </div>
+
+          <!-- Card -->
+          <div class="calculator-container">
+            <div class="calc-step-header">
+              <h2 class="calc-step-title" id="calc-step-title">Household Energy</h2>
+              <p class="calc-step-subtitle" id="calc-step-subtitle">Select the option that best matches your situation.</p>
+            </div>
+
+            <form id="calculator-form" onsubmit="return false;">
+              <div id="calc-questions-container"></div>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="calc-back-btn" disabled>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                  </svg>
+                  Back
+                </button>
+                <button type="button" class="btn btn-primary" id="calc-next-btn">
+                  Continue
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 3. HABITS LOG TAB -->
+      <section class="tab-content" id="tab-habits" role="tabpanel" aria-labelledby="tab-btn-habits">
+        <div class="habits-container">
+          <div class="card habits-header-row">
+            <div>
+              <h1 style="font-family: var(--font-heading); font-size: 1.75rem; font-weight: 800;">Daily Actions & Habits</h1>
+              <p style="color: var(--text-secondary); font-size: 0.95rem;">Small daily activities generate massive shifts. Mark your accomplishments below.</p>
+            </div>
+            
+            <div class="streak-badge">
+              🔥 <span id="habits-streak-value">0 Day Streak</span>
+            </div>
+          </div>
+          
+          <div class="card">
+            <h2 style="font-family: var(--font-heading); font-size: 1.35rem; margin-bottom: 1.5rem;">Daily Checklist</h2>
+            <div class="habits-list" id="daily-habits-checklist">
+              <!-- JS injected habits lists -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ACHIEVEMENTS/BADGES TAB -->
+      <section class="tab-content" id="tab-achievements" role="tabpanel" aria-labelledby="tab-btn-achievements">
+        <div class="card" style="margin-bottom: 1.5rem;">
+          <h1 style="font-family: var(--font-heading); font-size: 1.75rem; font-weight: 800; margin-bottom: 0.5rem;">My Environmental Badges</h1>
+          <p style="color: var(--text-secondary); font-size: 0.95rem;">Achieve benchmarks to unlock badges and expand your environmental profile.</p>
+        </div>
+        
+        <div class="achievements-grid" id="achievements-badge-grid">
+          <!-- JS injected badges -->
+        </div>
+      </section>
+      
+      <!-- 5. ECO QUIZ TAB -->
+      <section class="tab-content" id="tab-quiz" role="tabpanel" aria-labelledby="tab-btn-quiz">
+        <div class="quiz-wrapper">
+
+          <!-- Quiz Intro Screen -->
+          <div id="quiz-intro" class="quiz-screen">
+            <div class="quiz-intro-card">
+              <div class="quiz-intro-icon">🌍</div>
+              <h1 class="quiz-intro-title">Eco Knowledge Quiz</h1>
+              <p class="quiz-intro-desc">Test your environmental knowledge! Every session gives you 8 random questions from our pool of 40+. Can you score 100%?</p>
+              <div class="quiz-stats-row">
+                <div class="quiz-stat-pill">🎯 8 Questions</div>
+                <div class="quiz-stat-pill">⚡ New Each Time</div>
+                <div class="quiz-stat-pill">🏆 Earn XP</div>
+              </div>
+              <button class="btn btn-primary quiz-start-btn" id="quiz-start-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Start Quiz
+              </button>
+            </div>
+          </div>
+
+          <!-- Quiz Active Screen -->
+          <div id="quiz-active" class="quiz-screen" style="display:none;">
+            <div class="quiz-top-bar">
+              <div class="quiz-progress-info">
+                <span id="quiz-q-counter">Question 1 of 8</span>
+                <span id="quiz-score-live">Score: 0</span>
+              </div>
+              <div class="quiz-progress-bar-wrap">
+                <div class="quiz-progress-bar" id="quiz-progress-bar"></div>
+              </div>
+            </div>
+
+            <div class="quiz-card" id="quiz-card">
+              <div class="quiz-category-tag" id="quiz-category-tag">🌱 General</div>
+              <h2 class="quiz-question" id="quiz-question">Loading...</h2>
+              <div class="quiz-options" id="quiz-options"></div>
+              <div class="quiz-feedback" id="quiz-feedback" style="display:none;"></div>
+              <button class="btn btn-primary quiz-next-btn" id="quiz-next-btn" style="display:none;">
+                Next Question
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quiz Results Screen -->
+          <div id="quiz-results" class="quiz-screen" style="display:none;">
+            <div class="quiz-results-card">
+              <div class="quiz-result-emoji" id="quiz-result-emoji">🏆</div>
+              <h2 class="quiz-result-title" id="quiz-result-title">Great Job!</h2>
+              <div class="quiz-result-score" id="quiz-result-score">6 / 8</div>
+              <p class="quiz-result-msg" id="quiz-result-msg">You're an eco enthusiast!</p>
+              <div class="quiz-result-breakdown" id="quiz-result-breakdown"></div>
+              <div class="quiz-result-actions">
+                <button class="btn btn-primary" id="quiz-retry-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 .49-3.5"></path></svg>
+                  Try Again
+                </button>
+                <button class="btn btn-secondary" id="quiz-share-btn">
+                  Share Score 🌿
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast notifications (For level-ups, badge achievements) -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Floating AI Assistant Chat Widget -->
+  <div class="chat-widget" id="eco-chat-widget">
+    <!-- Chat Toggle Bubble -->
+    <button class="chat-bubble" id="chat-bubble-toggle" aria-label="Open Eco-Assistant Chat">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span class="chat-bubble-badge" id="chat-bubble-badge">1</span>
+    </button>
+    
+    <!-- Chat Window Panel -->
+    <div class="chat-panel" id="chat-panel" aria-hidden="true">
+      <div class="chat-panel-header">
+        <div class="chat-panel-title">
+          <span class="chat-avatar">🌱</span>
+          <div>
+            <h4>Aero</h4>
+            <span class="chat-status">Eco-Assistant • Online</span>
+          </div>
+        </div>
+        <button class="chat-close-btn" id="chat-close-btn" aria-label="Close Chat">&times;</button>
+      </div>
+      
+      <!-- Chat Messages Container -->
+      <div class="chat-messages" id="chat-messages-container">
+        <!-- Messages injected dynamically by JS -->
+      </div>
+      
+      <!-- Suggestion Chips Container -->
+      <div class="chat-suggestions" id="chat-suggestions-container">
+        <!-- Suggestion chips injected dynamically by JS -->
+      </div>
+      
+      <!-- Chat Form Input -->
+      <form class="chat-input-form" id="chat-input-form" onsubmit="return false;">
+        <input type="text" class="chat-input" id="chat-input-text" placeholder="Ask about carbon, diet, transport..." autocomplete="off" required>
+        <button type="submit" class="chat-send-btn" id="chat-send-btn" aria-label="Send Message">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Central application logic -->
+  <script type="module" src="app.js?v=2"></script>
+</body>
+</html>
